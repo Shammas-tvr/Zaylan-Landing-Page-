@@ -1,0 +1,20 @@
+ZAYLAN RESPONSIVE UPDATE
+
+Responsive adjustments:
+- Mobile menu text scales down on narrow screens and the menu scrolls on short/landscape screens.
+- Narrow phone section headings, product cards, and menu filter chips use smaller spacing.
+- Branch action buttons stack on narrow screens and wrap into a row when space allows.
+- Floating WhatsApp button respects safe-area insets.
+- Global horizontal overflow is clipped to prevent animated art from widening the page.
+- Tablet and desktop product-card spacing is adjusted at intermediate widths.
+
+Functional fix:
+- Product entries now expose `categories: [category]`, matching the Menu filter component's expected data shape.
+
+Checks performed:
+- All JSX files parsed successfully.
+- Product data runtime check: 24 entries, 24 unique IDs.
+- Every product image path exists.
+- CSS brace balance passed.
+
+A full Vite production build was not run because project dependencies are not installed in this environment and npm package downloads previously timed out.

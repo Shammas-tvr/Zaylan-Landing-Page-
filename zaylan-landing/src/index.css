@@ -1,0 +1,240 @@
+/* Zaylan — warm, premium dessert-house design system */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --z-ink: #4a1013;
+  --z-wine: #7a1f23;
+  --z-cream: #fbf5ea;
+  --z-paper: #f3e5d0;
+  --z-pistachio: #b7cf7b;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  background: var(--z-cream);
+}
+
+body {
+  @apply bg-cream-milk font-sans text-burgundy antialiased;
+  overflow-x: hidden;
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: #b7cf7b; color: #4a1013; }
+:focus-visible { outline: 3px solid #7e9a3e; outline-offset: 4px; border-radius: .65rem; }
+a, button { -webkit-tap-highlight-color: transparent; }
+img { -webkit-user-drag: none; }
+
+@layer components {
+  .headline {
+    font-family: 'Figtree Variable', Figtree, ui-sans-serif, system-ui, sans-serif;
+    font-weight: 750;
+    font-stretch: normal;
+    letter-spacing: -.035em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .section-title { @apply headline text-[clamp(2.65rem,6.5vw,5.35rem)]; }
+  .btn { @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-7 py-3.5 text-base font-bold transition duration-300 active:scale-95; }
+  .btn-cream { @apply btn bg-cream text-burgundy hover:bg-pistachio; }
+  .btn-burgundy { @apply btn bg-burgundy text-cream hover:bg-burgundy-deep; }
+  .btn-outline-cream { @apply btn border border-cream/45 text-cream hover:border-cream hover:bg-cream/10; }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[.68rem] font-extrabold uppercase tracking-[.2em];
+    border-color: rgba(122, 31, 35, .15);
+    background-color: rgba(251, 245, 234, .72);
+  }
+}
+
+#top {
+  background-size: 140% 140%;
+  animation: hero-glow 18s ease-in-out infinite alternate;
+}
+
+#menu { position: relative; }
+#menu::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(122, 31, 35, .18), transparent);
+}
+
+section { scroll-margin-top: 5rem; }
+
+.product-card-shell {
+  box-shadow: 0 3px 0 rgba(122, 31, 35, .035), 0 22px 55px -38px rgba(74, 16, 19, .5);
+}
+.product-card-shell:hover {
+  box-shadow: 0 5px 0 rgba(122, 31, 35, .04), 0 30px 65px -35px rgba(74, 16, 19, .42);
+}
+.product-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(255,255,255,.26), transparent 48%, rgba(74,16,19,.035));
+}
+
+.order-product-button { letter-spacing: .01em; }
+.menu-filters { scrollbar-width: thin; scrollbar-color: rgba(122,31,35,.2) transparent; }
+.menu-filters::-webkit-scrollbar { height: 5px; }
+.menu-filters::-webkit-scrollbar-thumb { background: rgba(122,31,35,.2); border-radius: 99px; }
+
+@keyframes hero-glow {
+  from { background-position: 0% 40%; }
+  to { background-position: 100% 60%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE POLISH — phones, tablets, desktop
+   ========================================= */
+
+/* Prevent accidental horizontal scrolling from animated artwork. */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+/* Give fixed controls room around device notches and home indicators. */
+@supports (padding: max(0px)) {
+  .floating-whatsapp-safe {
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    right: max(1.25rem, env(safe-area-inset-right));
+  }
+}
+
+/* Narrow phones: keep headings and controls inside the viewport. */
+@media (max-width: 380px) {
+  .section-title {
+    font-size: clamp(2.15rem, 11vw, 2.65rem);
+    letter-spacing: -.04em;
+    line-height: 1.04;
+  }
+
+  #top {
+    padding-top: 7.25rem;
+  }
+
+  #top .headline {
+    font-size: clamp(2.45rem, 12vw, 3.1rem);
+    letter-spacing: -.045em;
+  }
+
+  .menu-section,
+  #about,
+  #contact {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .product-card-shell {
+    border-radius: 1.35rem;
+  }
+
+  .product-card-shell h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .order-product-button {
+    min-height: 3rem;
+    padding-left: .75rem;
+    padding-right: .75rem;
+    font-size: .82rem;
+  }
+
+  .menu-filters .filter-chip {
+    padding-left: .9rem;
+    padding-right: .9rem;
+    font-size: .78rem;
+  }
+}
+
+/* Landscape phones and short viewports: let the mobile menu scroll. */
+@media (max-height: 520px) and (max-width: 900px) {
+  .mobile-menu-panel {
+    justify-content: flex-start;
+    padding-top: 5rem;
+    padding-bottom: 2rem;
+  }
+}
+
+/* Tablets: prevent large desktop spacing from creating cramped columns. */
+@media (min-width: 640px) and (max-width: 900px) {
+  .product-card-shell {
+    padding: .55rem;
+  }
+
+  .product-photo {
+    aspect-ratio: 1 / 1;
+  }
+
+  #about .about-photo-stack {
+    max-width: 30rem;
+  }
+}
+
+/* Medium desktops: keep product grid balanced before four columns. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .product-card-shell h3 {
+    font-size: 1.18rem;
+  }
+
+  .order-product-button {
+    font-size: .82rem;
+  }
+}
+
+/* Large screens: avoid excessively wide reading lines. */
+@media (min-width: 1600px) {
+  .menu-section > div,
+  #contact > div {
+    max-width: 82rem;
+  }
+}
+
+/* Respect device motion settings and keep touch targets comfortable. */
+@media (hover: none) and (pointer: coarse) {
+  .product-card-shell:hover {
+    transform: none;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
